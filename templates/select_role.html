@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dialysis Scheduler</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{
+      margin:0;
+      font-family:Poppins, Arial, sans-serif;
+      background:#f8f9fa;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .card{
+      background:#fff;
+      padding:40px 30px;
+      width:100%;
+      max-width:420px;
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      text-align:center;
+    }
+    .logo{
+      font-size:26px;
+      font-weight:700;
+      color:#b50000;
+      margin-bottom:10px;
+    }
+    .subtitle{
+      font-size:14px;
+      color:#555;
+      margin-bottom:30px;
+    }
+    .btn{
+      display:block;
+      width:100%;
+      padding:14px;
+      margin:14px 0;
+      font-size:16px;
+      font-weight:600;
+      border-radius:12px;
+      text-decoration:none;
+      cursor:pointer;
+      transition:0.2s ease;
+    }
+    .patient{
+      background:#b50000;
+      color:#fff;
+    }
+    .patient:hover{
+      background:#9a0000;
+    }
+    .admin{
+      border:2px solid #b50000;
+      color:#b50000;
+      background:#fff;
+    }
+    .admin:hover{
+      background:#ffeaea;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo">Dialysis Scheduler</div>
+    <div class="subtitle">Please select how you want to continue</div>
+
+    <a href="/login" class="btn patient">Patient Login</a>
+    <a href="/admin/login" class="btn admin">Admin Login</a>
+  </div>
+
+</body>
+</html>

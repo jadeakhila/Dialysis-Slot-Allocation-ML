@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Manage Patients</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{--bg:#f8f9fa;--card:#fff;--text:#222;--red:#b50000;--red-d:#9a0000;--border:#e6e6e6;--shadow:0 8px 24px rgba(0,0,0,.08);--radius:14px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Poppins,Arial,sans-serif;color:var(--text);background:var(--bg)}
+    .wrap{max-width:980px;margin:28px auto;padding:0 18px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    h1{font-size:22px;margin:0 0 16px;color:var(--red)}
+    .row{display:flex;flex-wrap:wrap;gap:10px}
+    .row .field{flex:1 1 220px;min-width:220px}
+    label{display:block;font-weight:600;font-size:14px;margin:6px 0}
+    input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fff}
+    input:focus{border-color:#d0d0d0;box-shadow:0 0 0 3px rgba(181,0,0,.07);outline:none}
+    .btn{background:var(--red);color:#fff;border:none;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+    .btn:hover{background:var(--red-d)}
+    .btn-sm{padding:8px 12px;border-radius:9px}
+    .alert{padding:10px 12px;border-radius:10px;font-weight:600;margin-bottom:12px}
+    .alert-success{background:#e6ffe6;border:1px solid #0a0;color:#0a0}
+    .alert-danger{background:#ffe5e5;border:1px solid var(--red);color:var(--red)}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+    th{background:#f2f2f2;font-weight:700}
+    td.actions{text-align:right;white-space:nowrap}
+    .inline-form{display:inline-block;margin:0}
+    .inline-form input{display:inline-block;width:180px;vertical-align:middle}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Manage Patients</h1>
+
+    {% if msg %}<div class="alert alert-success">{{ msg }}</div>{% endif %}
+    {% if err %}<div class="alert alert-danger">{{ err }}</div>{% endif %}
+
+    <!-- Create patient -->
+    <div class="card">
+      <form method="POST">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="create">
+        <div class="row">
+          <div class="field">
+            <label>Username</label>
+            <input name="username" placeholder="e.g., ramesh_k" required>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input name="password" type="password" placeholder="Min 6 characters" minlength="6" required>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end">
+            <button class="btn">Create</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- List patients -->
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Status</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in patients %}
+          <tr>
+            <td>{{ p.name }}</td>
+            <!-- SAFE: no Python getattr; treat as Active by default -->
+            <td>{{ 'Active' if (p.is_active is defined and p.is_active) else 'Active' }}</td>
+            <td class="actions">
+              <!-- Toggle removed since schema has no is_active -->
+              <!-- Reset password -->
+              <form method="POST" class="inline-form">
+                <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="reset">
+                <input type="hidden" name="id" value="{{ p.id }}">
+                <input type="password" name="new_password" placeholder="New password" minlength="6" required>
+                <button class="btn btn-sm">Set</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
